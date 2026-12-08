@@ -27,16 +27,29 @@ export default function HeroModern() {
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
             A decade of designing and scaling backend platforms across semiconductor manufacturing,
-            EV mobility and fintech — domain-driven design, event-driven architecture and
-            low-latency systems, written about in plain language.
+            EV mobility and fintech — and creator of{" "}
+            <Link
+              href="/#creations"
+              className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
+            >
+              Symbiote
+            </Link>{" "}
+            (an agentic terminal in Rust) and{" "}
+            <Link
+              href="/#creations"
+              className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
+            >
+              Bhailang
+            </Link>{" "}
+            (a native x86-64 compiler in pure assembly).
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
-              href="/#projects"
+              href="/#creations"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <span>Start exploring</span>
+              <span>Explore my creations</span>
               <ArrowRight size={16} />
             </Link>
 
