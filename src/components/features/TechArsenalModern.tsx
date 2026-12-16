@@ -45,7 +45,7 @@ export default function TechArsenalModern() {
             return (
               <div
                 key={group.title}
-                className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-3 md:gap-10 py-7 border-b border-border"
+                className="grid grid-cols-1 md:grid-cols-[240px_1fr] md:items-start gap-3 md:gap-10 py-7 border-b border-border"
               >
                 <div>
                   <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
@@ -59,11 +59,11 @@ export default function TechArsenalModern() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-start content-start gap-2 md:pt-0.5">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-sm px-3 py-1.5 rounded-md bg-muted text-foreground border border-border/60 font-mono"
+                      className="inline-flex items-center text-xs sm:text-[13px] leading-none px-2.5 py-1.5 rounded-md bg-muted/80 text-foreground/90 border border-border/70 font-mono whitespace-nowrap"
                     >
                       {skill}
                     </span>
