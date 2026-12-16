@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Terminal, Cpu, BookOpen } from "lucide-react";
+import { ArrowUpRight, Terminal, Crown } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
 
 interface Creation {
@@ -13,7 +13,7 @@ interface Creation {
   snippetLines: { prefix?: string; text: string; muted?: boolean }[];
   siteUrl: string;
   siteLabel: string;
-  repoUrl: string;
+  repoUrl?: string;
   extraLink?: { label: string; url: string };
 }
 
@@ -41,30 +41,28 @@ const CREATIONS: Creation[] = [
     repoUrl: "https://github.com/AnuragAmbuj/Symbiote",
   },
   {
-    name: "Bhailang (bhaic)",
+    name: "chesster.in",
     tagline:
-      "A self-contained compiler for Serious Bhailang written in pure Intel-syntax x86-64 assembly with zero C or libc dependencies.",
-    badge: "Creator · Compiler",
-    stack: "x86-64 Assembly · Linux ELF",
-    icon: Cpu,
+      "A quiet place for a good game of chess — jump straight into a board as a guest, challenge a friend with a code, practice vs. a bot, or spectate live games.",
+    badge: "Creator · Web & Realtime",
+    stack: "Rust · WebSockets · React",
+    icon: Crown,
     highlights: [
-      "Compiles .bhai Hinglish source directly to standalone, statically linked Linux x86-64 ELF binaries.",
-      "Value structs (dhancha bhai), nominal protocols (niyam bhai) with O(1) dispatch, and 9 embedded stdlib modules.",
-      "Compile-time use-after-free & arena escape checks, plus direct syscalls for file I/O and TCP/UDP/Unix sockets.",
+      "Zero-friction guest play — lands directly on an interactive 8×8 board with Blitz (3+2, 5+0) and Rapid (10+0, 15+10) clocks.",
+      "Play online, invite a friend via shareable game code, practice with a bot, or spectate live games.",
+      "Server-authoritative Rust backend over WebSockets with customizable board themes, focus mode, and sound controls.",
     ],
-    snippetTitle: "hello.bhai · static ELF",
+    snippetTitle: "chesster.in · chess, together",
     snippetLines: [
-      { text: "hi bhai" },
-      { text: '  bol bhai "Hello, Bhailang!";' },
-      { text: "bye bhai" },
-      { prefix: "$", text: "./bhaic hello.bhai -o hello && ./hello", muted: true },
+      { prefix: ">", text: "modes: Play online · Invite a friend · Practice with a bot" },
+      { prefix: ">", text: "clocks: 3+2 Blitz · 5+0 Blitz · 10+0 Rapid · 15+10 Rapid" },
+      { text: "live at https://chesster.in", muted: true },
     ],
-    siteUrl: "https://anuragambuj.github.io/bhailang/",
-    siteLabel: "Language Docs",
-    repoUrl: "https://github.com/AnuragAmbuj/bhailang",
+    siteUrl: "https://chesster.in",
+    siteLabel: "Play on chesster.in",
     extraLink: {
-      label: "Cookbook",
-      url: "https://github.com/AnuragAmbuj/bhailang-cookbook",
+      label: "Details in Attic",
+      url: "/attic/chesster",
     },
   },
 ];
@@ -82,8 +80,8 @@ export default function CreationsModern() {
             Built from first principles
           </h2>
           <p className="text-muted-foreground mt-2 text-sm sm:text-base max-w-2xl">
-            Two original systems projects I designed and built from scratch — an agentic terminal
-            daemon in Rust and a zero-dependency native compiler in pure x86-64 assembly.
+            Two original creations I designed and shipped — an agentic terminal daemon in Rust
+            and a server-authoritative multiplayer chess platform at chesster.in.
           </p>
         </div>
 
@@ -180,25 +178,25 @@ export default function CreationsModern() {
                     <ArrowUpRight size={15} />
                   </Link>
 
-                  <Link
-                    href={creation.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-background border border-border text-foreground text-xs sm:text-sm font-medium hover:border-primary/50 hover:bg-muted/50 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <GithubIcon />
-                    <span>Source</span>
-                  </Link>
+                  {creation.repoUrl && (
+                    <Link
+                      href={creation.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-background border border-border text-foreground text-xs sm:text-sm font-medium hover:border-primary/50 hover:bg-muted/50 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      <GithubIcon />
+                      <span>Source</span>
+                    </Link>
+                  )}
 
                   {creation.extraLink && (
                     <Link
                       href={creation.extraLink.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-primary transition-colors ml-auto"
                     >
-                      <BookOpen size={14} />
                       <span>{creation.extraLink.label}</span>
+                      <ArrowUpRight size={14} />
                     </Link>
                   )}
                 </div>
