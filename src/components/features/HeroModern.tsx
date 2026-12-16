@@ -36,12 +36,14 @@ export default function HeroModern() {
             </Link>{" "}
             (an agentic terminal in Rust) and{" "}
             <Link
-              href="/#creations"
+              href="https://chesster.in"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
             >
-              Bhailang
+              chesster.in
             </Link>{" "}
-            (a native x86-64 compiler in pure assembly).
+            (a server-authoritative multiplayer chess platform).
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">

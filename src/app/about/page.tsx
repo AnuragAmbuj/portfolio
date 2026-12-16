@@ -203,6 +203,27 @@ export default function AboutPage() {
                     <p className={styles.bodyText}>
                         The throughline: systems that stay correct at peak load, owned end to end, from domain model to deployment.
                     </p>
+                    <p className={styles.bodyText}>
+                        Outside of work, I build independent tools and platforms from first principles — including{" "}
+                        <a
+                            href="https://chesster.in"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
+                        >
+                            chesster.in
+                        </a>
+                        , a server-authoritative multiplayer chess platform, and{" "}
+                        <a
+                            href="https://anuragambuj.github.io/Symbiote/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
+                        >
+                            Symbiote
+                        </a>
+                        , an agentic terminal emulator in Rust.
+                    </p>
                 </div>
                 <div>
                     <h2 className={styles.sectionHeading}>The toolkit</h2>

@@ -1,9 +1,62 @@
 import { Challenge } from "./types";
-import { Terminal, Cpu, BookOpen, Boxes, Smartphone, Activity } from "lucide-react";
+import { Terminal, Cpu, BookOpen, Boxes, Smartphone, Activity, Crown } from "lucide-react";
 import React from "react";
 import { ChallengeRepository as IChallengeRepository } from "./ChallengeRepository";
 
 const challenges: Challenge[] = [
+  {
+    id: "chesster",
+    slug: "chesster",
+    title: "chesster.in",
+    category: "Realtime Web & Chess",
+    description:
+      "A quiet place for a good game of chess — jump straight in as a guest, challenge a friend with a game code, practice with a bot, or spectate live games.",
+    fullDescription:
+      "chesster.in is a distraction-free online chess platform built around instant play. Visitors land directly on a live 8×8 board with Blitz (3+2, 5+0) and Rapid (10+0, 15+10) time controls, shareable friend-invite codes, bot practice, live game spectating, and customizable board palettes—backed by a server-authoritative Rust and WebSockets engine.",
+    icon: <Crown className="w-7 h-7 text-primary" />,
+    tags: ["Rust", "WebSockets", "React", "TypeScript"],
+    screenshots: [
+      {
+        src: "/projects/chesster.png",
+        alt: "chesster.in live board and game lobby",
+        caption: "chesster.in — Play chess, New game lobby & Live games",
+      },
+    ],
+    links: [
+      { label: "Play on chesster.in", url: "https://chesster.in", kind: "site" },
+      {
+        label: "Open Live App",
+        url: "https://chesster.in",
+        kind: "docs",
+      },
+    ],
+    snippet: {
+      title: "chesster.in · chess, together",
+      lines: [
+        "> modes: Play online · Invite a friend · Practice with a bot",
+        "> clocks: 3+2 Blitz · 5+0 Blitz · 10+0 Rapid · 15+10 Rapid",
+        "> controls: Flip board · Mute sound · Focus board · Board colors",
+        "live at https://chesster.in",
+      ],
+    },
+    steps: [
+      {
+        title: "Zero-Friction Guest Play",
+        description:
+          "No sign-up wall—visitors are assigned a guest handle immediately and can launch into Blitz or Rapid games in one click.",
+      },
+      {
+        title: "Online Lobby, Friend Codes & Bot Practice",
+        description:
+          "Supports open online matchmaking, private friend invites via game codes, solo bot practice, and spectating live games in progress.",
+      },
+      {
+        title: "Server-Authoritative Rust & WebSocket Engine",
+        description:
+          "Legal move validation, clock synchronization, and live game state run server-side in Rust with a responsive React/TypeScript board UI.",
+      },
+    ],
+  },
   {
     id: "symbiote",
     slug: "symbiote",
