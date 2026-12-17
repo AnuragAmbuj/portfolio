@@ -65,9 +65,13 @@ export default function ProjectCard({ project, layout = "grid" }: ProjectCardPro
                     project.languages.map((lang) => (
                         <span
                             key={lang.name}
-                            className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border"
-                            style={{ color: lang.color }}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border text-foreground"
                         >
+                            <span
+                                className="w-2 h-2 rounded-full shrink-0"
+                                style={{ backgroundColor: lang.color }}
+                                aria-hidden="true"
+                            />
                             {lang.name}
                         </span>
                     ))

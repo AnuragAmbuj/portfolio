@@ -51,10 +51,12 @@ export default async function ProjectsModern() {
                       <FolderGit2 size={18} />
                     </div>
                     {project.languages && project.languages.length > 0 ? (
-                      <span
-                        className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border"
-                        style={{ color: project.languages[0].color || "var(--primary)" }}
-                      >
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted border border-border text-foreground">
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: project.languages[0].color || "var(--primary)" }}
+                          aria-hidden="true"
+                        />
                         {project.languages[0].name}
                       </span>
                     ) : project.tech && project.tech.length > 0 ? (
