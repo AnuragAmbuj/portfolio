@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Terminal, Crown } from "lucide-react";
 import GithubIcon from "@/components/icons/GithubIcon";
+import TiltCard3D from "@/components/ui/TiltCard3D";
 
 interface Creation {
   name: string;
@@ -11,24 +12,25 @@ interface Creation {
   highlights: string[];
   snippetTitle: string;
   snippetLines: { prefix?: string; text: string; muted?: boolean }[];
-  siteUrl: string;
-  siteLabel: string;
+  primaryUrl: string;
+  primaryLabel: string;
+  primaryExternal?: boolean;
   repoUrl?: string;
-  extraLink?: { label: string; url: string };
+  secondaryLink?: { label: string; url: string; external?: boolean };
 }
 
 const CREATIONS: Creation[] = [
   {
     name: "Symbiote",
     tagline:
-      "An agentic terminal emulator for macOS and Linux where the desktop UI, CLI, and AI agents share one live workspace.",
+      "The agentic terminal built for you and your agents — everything you expect from a terminal, plus an agent control plane.",
     badge: "Creator · Systems & UI",
-    stack: "Rust · GPUI · Unix Sockets",
+    stack: "Rust · Metal / WGPU · Daemon-Owned PTY",
     icon: Terminal,
     highlights: [
       "Daemon-owned panes (symd) with real PTYs — closing the window never kills your shells.",
-      "Unified manifest/v1 wire protocol — desktop app, sym CLI, and agents invoke the exact same commands.",
-      "Ghostty-compatible theme/v1 data model — instant palette repaints without re-parsing cells.",
+      "Unified manifest/v1 wire protocol — desktop app, sym CLI, and agents invoke the same commands.",
+      "Attention Inbox approval gates, remote box profiles, and Ghostty-compatible theme/v1 palettes.",
     ],
     snippetTitle: "sym-protocol · manifest/v1",
     snippetLines: [
@@ -36,9 +38,14 @@ const CREATIONS: Creation[] = [
       { prefix: "$", text: "sym pane send --pane p2 \"cargo test\"" },
       { text: "ok  dispatched via symd socket", muted: true },
     ],
-    siteUrl: "https://anuragambuj.github.io/Symbiote/",
-    siteLabel: "Visit Symbiote",
+    primaryUrl: "/projects/symbiote",
+    primaryLabel: "Explore Symbiote",
     repoUrl: "https://github.com/AnuragAmbuj/Symbiote",
+    secondaryLink: {
+      label: "Live Docs",
+      url: "https://anuragambuj.github.io/Symbiote/",
+      external: true,
+    },
   },
   {
     name: "chesster.in",
@@ -58,11 +65,12 @@ const CREATIONS: Creation[] = [
       { prefix: ">", text: "clocks: 3+2 Blitz · 5+0 Blitz · 10+0 Rapid · 15+10 Rapid" },
       { text: "live at https://chesster.in", muted: true },
     ],
-    siteUrl: "https://chesster.in",
-    siteLabel: "Play on chesster.in",
-    extraLink: {
-      label: "Details in Attic",
-      url: "/attic/chesster",
+    primaryUrl: "/projects/chesster",
+    primaryLabel: "Explore chesster.in",
+    secondaryLink: {
+      label: "Play Live",
+      url: "https://chesster.in",
+      external: true,
     },
   },
 ];
@@ -80,59 +88,54 @@ export default function CreationsModern() {
             Built from first principles
           </h2>
           <p className="text-muted-foreground mt-2 text-sm sm:text-base max-w-2xl">
-            Two original creations I designed and shipped — an agentic terminal daemon in Rust
-            and a server-authoritative multiplayer chess platform at chesster.in.
+            Original systems and web products I designed and shipped — an agentic terminal daemon
+            in Rust and a server-authoritative multiplayer chess platform at chesster.in.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {CREATIONS.map((creation) => {
             const Icon = creation.icon;
             return (
-              <article
-                key={creation.name}
-                className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-200 shadow-sm"
-              >
+              <TiltCard3D key={creation.name} className="h-full">
+                <article className="group relative h-full flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-card shadow-[0_2px_10px_rgba(0,0,0,0.04),0_16px_36px_-12px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.3),0_16px_36px_-12px_rgba(0,0,0,0.5)] ring-1 ring-black/[0.04] dark:ring-white/[0.06] transition-all duration-200">
                 <div className="space-y-5">
                   {/* Header row */}
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-lg bg-primary/10 text-primary border border-primary/20">
-                        <Icon size={20} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary block">
-                          {creation.badge}
-                        </span>
-                        <h3 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-                          {creation.name}
-                        </h3>
-                      </div>
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
+                      <Icon size={20} aria-hidden="true" />
                     </div>
-
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-muted border border-border text-muted-foreground shrink-0">
-                      {creation.stack}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary block">
+                        {creation.badge}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mb-0.5">
+                        {creation.name}
+                      </h3>
+                      <p className="text-xs font-medium text-muted-foreground mb-0">
+                        {creation.stack}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Tagline */}
-                  <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-foreground/90 leading-relaxed mb-0">
                     {creation.tagline}
                   </p>
 
                   {/* Code / terminal preview */}
-                  <div className="rounded-lg bg-muted/60 border border-border/80 overflow-hidden">
-                    <div className="flex items-center justify-between px-3.5 py-2 border-b border-border/60 bg-muted/80">
+                  <div className="rounded-xl bg-muted/55 overflow-hidden ring-1 ring-black/[0.04] dark:ring-white/[0.05]">
+                    <div className="flex items-center justify-between px-4 py-2 bg-muted/80">
                       <div className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="w-2 h-2 rounded-full bg-border" />
-                        <span className="w-2 h-2 rounded-full bg-border" />
-                        <span className="w-2 h-2 rounded-full bg-border" />
+                        <span className="w-2 h-2 rounded-full bg-foreground/15" />
+                        <span className="w-2 h-2 rounded-full bg-foreground/15" />
+                        <span className="w-2 h-2 rounded-full bg-foreground/15" />
                       </div>
                       <span className="text-[11px] font-mono text-muted-foreground">
                         {creation.snippetTitle}
                       </span>
                     </div>
-                    <pre className="p-3.5 text-xs font-mono leading-relaxed overflow-x-auto text-foreground">
+                    <pre className="p-4 text-xs font-mono leading-relaxed overflow-x-auto text-foreground">
                       <code>
                         {creation.snippetLines.map((line, i) => (
                           <span
@@ -149,32 +152,28 @@ export default function CreationsModern() {
                     </pre>
                   </div>
 
-                  {/* Architectural highlights */}
-                  <ul className="space-y-2 pt-1">
+                  {/* Architectural highlights (clean rule-separated rows, no bullet chips) */}
+                  <ul className="divide-y divide-border/35 pt-1">
                     {creation.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                        className="py-2.5 first:pt-0 last:pb-0 text-xs sm:text-sm text-muted-foreground leading-relaxed"
                       >
-                        <span
-                          className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
+                        {item}
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Action links */}
-                <div className="pt-6 mt-6 border-t border-border/70 flex flex-wrap items-center gap-3">
+                <div className="pt-6 mt-6 border-t border-border/35 flex flex-wrap items-center gap-3">
                   <Link
-                    href={creation.siteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs sm:text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    href={creation.primaryUrl}
+                    target={creation.primaryExternal ? "_blank" : undefined}
+                    rel={creation.primaryExternal ? "noopener noreferrer" : undefined}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs sm:text-sm font-medium shadow-[0_2px_8px_rgba(194,65,12,0.2)] hover:bg-primary/90 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
-                    <span>{creation.siteLabel}</span>
+                    <span>{creation.primaryLabel}</span>
                     <ArrowUpRight size={15} />
                   </Link>
 
@@ -183,24 +182,27 @@ export default function CreationsModern() {
                       href={creation.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-background border border-border text-foreground text-xs sm:text-sm font-medium hover:border-primary/50 hover:bg-muted/50 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-background/80 text-foreground text-xs sm:text-sm font-medium ring-1 ring-black/[0.06] dark:ring-white/[0.08] hover:text-primary active:scale-[0.98] transition-all"
                     >
                       <GithubIcon />
                       <span>Source</span>
                     </Link>
                   )}
 
-                  {creation.extraLink && (
+                  {creation.secondaryLink && (
                     <Link
-                      href={creation.extraLink.url}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-primary transition-colors ml-auto"
+                      href={creation.secondaryLink.url}
+                      target={creation.secondaryLink.external ? "_blank" : undefined}
+                      rel={creation.secondaryLink.external ? "noopener noreferrer" : undefined}
+                      className="inline-flex items-center gap-1 px-2 py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-primary transition-colors ml-auto"
                     >
-                      <span>{creation.extraLink.label}</span>
+                      <span>{creation.secondaryLink.label}</span>
                       <ArrowUpRight size={14} />
                     </Link>
                   )}
                 </div>
               </article>
+              </TiltCard3D>
             );
           })}
         </div>

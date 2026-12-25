@@ -41,7 +41,7 @@
   --gray-900: #232222;
 
   --font-sans: 'Google Sans Text', 'Google Sans', sans-serif;
-  --font-heading: 'Fraunces', Georgia, serif;
+  --font-heading: 'Google Sans', 'Google Sans Text', sans-serif;
 
   /* Light mode ambient background - Warm amber/sand tint */
   --bg-gradient: radial-gradient(circle at 50% 0%, rgba(194, 65, 12, 0.04) 0%, transparent 60%),
@@ -78,7 +78,7 @@
   --popover: #1C1915;
   --popover-foreground: #F4EFE6;
   --primary: #E8603C; /* Editorial ember accent */
-  --primary-foreground: #12100E;
+  --primary-foreground: #FFFFFF;
   --secondary: #F4EFE6;
   --secondary-foreground: #12100E;
   --muted: #26221D;
@@ -119,7 +119,7 @@
   --card-foreground-rgb: 244, 239, 230;
   --popover-rgb: 28, 25, 21;
   --popover-foreground-rgb: 244, 239, 230;
-  --primary-foreground-rgb: 18, 16, 14;
+  --primary-foreground-rgb: 255, 255, 255;
   --secondary-foreground-rgb: 18, 16, 14;
   --muted-rgb: 38, 34, 29;
   --muted-foreground-rgb: 184, 173, 156;

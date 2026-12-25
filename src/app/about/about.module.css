@@ -29,7 +29,41 @@
   height: 160px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid var(--primary);
+  background: var(--card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 16px 40px -12px rgba(194, 65, 12, 0.16);
+}
+
+.portraitBg {
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(var(--primary-rgb), 0.28) 0deg,
+    rgba(212, 163, 115, 0.22) 120deg,
+    rgba(var(--primary-rgb), 0.08) 240deg,
+    rgba(var(--primary-rgb), 0.28) 360deg
+  );
+  filter: blur(22px);
+  animation: portraitAuraSpin 14s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes portraitAuraSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portraitBg {
+    animation: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -40,7 +74,10 @@
 }
 
 .portraitImage {
+  position: relative;
+  z-index: 1;
   object-fit: cover;
+  object-position: center top;
 }
 
 .eyebrow {
