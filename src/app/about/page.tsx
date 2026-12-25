@@ -166,7 +166,8 @@ export default function AboutPage() {
         <main className={styles.container}>
             <section className={styles.hero}>
                 <div className={styles.portrait}>
-                    <Image src="/profile-2d-2.png" alt="Portrait of Anurag Ambuj" fill sizes="(min-width: 768px) 240px, 160px" className={styles.portraitImage} priority />
+                    <div className={styles.portraitBg} aria-hidden="true" />
+                    <Image src="/portrait-cartoon.png" alt="Portrait of Anurag Ambuj" fill sizes="(min-width: 768px) 240px, 160px" className={styles.portraitImage} priority />
                 </div>
                 <div>
                     <p className={styles.eyebrow}>About</p>

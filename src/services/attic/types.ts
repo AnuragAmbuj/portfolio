@@ -35,4 +35,5 @@ export interface Challenge {
   links: ProjectLink[];
   snippet?: ProjectSnippet;
   steps: ProjectHighlight[];
+  productPath?: string;
 }

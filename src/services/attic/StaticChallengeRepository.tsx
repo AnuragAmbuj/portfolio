@@ -9,17 +9,38 @@ const challenges: Challenge[] = [
     slug: "chesster",
     title: "chesster.in",
     category: "Realtime Web & Chess",
+    productPath: "/projects/chesster",
     description:
       "A quiet place for a good game of chess — jump straight in as a guest, challenge a friend with a game code, practice with a bot, or spectate live games.",
     fullDescription:
-      "chesster.in is a distraction-free online chess platform built around instant play. Visitors land directly on a live 8×8 board with Blitz (3+2, 5+0) and Rapid (10+0, 15+10) time controls, shareable friend-invite codes, bot practice, live game spectating, and customizable board palettes—backed by a server-authoritative Rust and WebSockets engine.",
-    icon: <Crown className="w-7 h-7 text-primary" />,
+      "chesster.in is a distraction-free online chess platform built around instant play. Visitors land directly on a live 8×8 board with Blitz (3+2, 5+0) and Rapid (10+0, 15+10) time controls, tiered house bots (Aarav, Vihaan, Arjun, Krishna), shareable friend-invite codes, live game spectating, and switchable board palettes—backed by a server-authoritative Rust and WebSockets engine.",
+    icon: <Crown className="w-6 h-6 text-primary" />,
     tags: ["Rust", "WebSockets", "React", "TypeScript"],
     screenshots: [
       {
         src: "/projects/chesster.png",
         alt: "chesster.in live board and game lobby",
-        caption: "chesster.in — Play chess, New game lobby & Live games",
+        caption: "Play chess — zero-friction board, New game lobby & Live games",
+      },
+      {
+        src: "/projects/chesster-bots.png",
+        alt: "chesster.in Practice with a bot modal",
+        caption: "Practice with a bot — Aarav, Vihaan, Arjun, and Krishna",
+      },
+      {
+        src: "/projects/chesster-match.png",
+        alt: "Active bot practice game against Aarav",
+        caption: "Live Match — active turn highlight, move list & history controls",
+      },
+      {
+        src: "/projects/chesster-walnut.png",
+        alt: "chesster.in walnut brown and cream board theme",
+        caption: "Board Palettes — cycle between sage, walnut, and terracotta",
+      },
+      {
+        src: "/projects/chesster-stats.png",
+        alt: "chesster.in Your games and Your stats view",
+        caption: "Games & Stats — personal history and optional account sync",
       },
     ],
     links: [
@@ -62,32 +83,43 @@ const challenges: Challenge[] = [
     slug: "symbiote",
     title: "Symbiote",
     category: "Terminal & Agents",
+    productPath: "/projects/symbiote",
     description:
-      "An agentic terminal emulator for macOS and Linux where the desktop UI, sym CLI, and AI agents share one live daemon-owned workspace.",
+      "The agentic terminal built for you and your agents — everything you expect from a terminal, plus an agent control plane.",
     fullDescription:
-      "Symbiote splits the terminal into a persistent daemon (symd) and thin clients. Panes, spaces, and real PTYs live inside symd, so closing the GPUI desktop window never kills your shells. Every client—the desktop app, the sym CLI, and AI agents—speaks the same validated manifest/v1 wire protocol over Unix sockets.",
-    icon: <Terminal className="w-7 h-7 text-primary" />,
-    tags: ["Rust", "GPUI Kit", "Unix Sockets", "Daemon"],
+      "Symbiote splits the terminal into a persistent daemon (symd) and thin clients. Panes, spaces, and real PTYs live inside symd, so closing the native Metal/WGPU shell never kills your work. The desktop window, the sym CLI, and AI agents share one live manifest/v1 protocol with Attention Inbox approval gates and remote box profiles.",
+    icon: <Terminal className="w-6 h-6 text-primary" />,
+    tags: ["Rust", "Metal / WGPU", "Daemon-Owned PTY", "manifest/v1"],
     screenshots: [
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/Symbiote/mainline/assets/screenshots/workspace.png",
-        alt: "Symbiote workspace with Safari-style pill tabs and split panes",
-        caption: "Workspace & Safari-style pill tabs",
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/workspace.png",
+        alt: "Symbiote workspace with matte elevated cards, minimal status dots, and agent sidebar",
+        caption: "Workspace — matte elevated cards, project spaces, flat tabs, and agent sidebar",
       },
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/Symbiote/mainline/assets/screenshots/workspace-collapsed.png",
-        alt: "Symbiote full-width terminal with collapsed sidebar",
-        caption: "Full-width terminal with collapsed sidebar",
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/workspace-split.png",
+        alt: "Symbiote multi-pane split workspace",
+        caption: "Multi-pane split workspace with shared daemon PTYs",
       },
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/Symbiote/mainline/assets/screenshots/settings-agents.png",
-        alt: "Symbiote agent configuration settings",
-        caption: "Settings · Agents integration",
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/agent-attention.png",
+        alt: "Symbiote Attention Inbox with approval gates and agent state cards",
+        caption: "Attention Inbox — approval gates and live agent state cards",
       },
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/Symbiote/mainline/assets/screenshots/settings-appearance.png",
-        alt: "Symbiote theme and appearance settings",
-        caption: "Settings · Ghostty-compatible themes",
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/settings-servers.png",
+        alt: "Symbiote Settings Servers tab with remote profiles and Setup Agent button",
+        caption: "Servers — remote box profiles and one-click Setup Agent",
+      },
+      {
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/settings-appearance.png",
+        alt: "Appearance settings with bundled themes and WCAG contrast checks",
+        caption: "Appearance — bundled themes with built-in WCAG contrast checks",
+      },
+      {
+        src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/settings-agents.png",
+        alt: "Agent integration panel with one-click hook and MCP installer",
+        caption: "Agents — one-click hook and MCP server installer",
       },
     ],
     links: [
@@ -300,39 +332,74 @@ const challenges: Challenge[] = [
     id: "kubespark",
     slug: "kubespark",
     title: "KubeSpark",
-    category: "Kubernetes GUI",
+    category: "Kubernetes Client",
+    productPath: "/projects/kubespark",
     description:
-      "A modern, GPU-accelerated Kubernetes desktop client built with Rust, Zed's GPUI framework, and kube-rs.",
+      "Operate Kubernetes with clarity, speed, and hindsight — a native desktop client with Incident DVR time-travel and FinOps Cost Lens.",
     fullDescription:
-      "KubeSpark replaces heavy Electron Kubernetes dashboards with a native, hardware-accelerated UI powered by Zed's GPUI framework and kube-rs. Inspect cluster overviews, pod states, and workloads at 120fps.",
-    icon: <Boxes className="w-7 h-7 text-primary" />,
-    tags: ["Rust", "GPUI", "Kubernetes", "kube-rs"],
+      "KubeSpark is a native Kubernetes desktop client for macOS, Linux, and Windows built in Rust with GPUI, Tokio, and kube-rs. Beyond 26 built-in resource kinds and a dynamic CRD API Catalog, it introduces Incident DVR (time-travel replay of reconstructed pods and incident timelines), FinOps Cost Lens, live Prometheus/Loki telemetry, and a Kubernetes-aware YAML editor.",
+    icon: <Boxes className="w-6 h-6 text-primary" />,
+    tags: ["Rust", "GPUI", "kube-rs", "Incident DVR", "FinOps"],
     screenshots: [
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/kubespark/master/assets/screenshots/overview.png",
-        alt: "KubeSpark cluster overview screenshot",
-        caption: "Cluster Overview",
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/dashboard.jpg",
+        alt: "KubeSpark Cluster Overview showing health gauges, usage trend and the DVR timeline",
+        caption: "Cluster Overview — health gauges, usage trend, and the DVR timeline",
       },
       {
-        src: "https://raw.githubusercontent.com/AnuragAmbuj/kubespark/master/assets/screenshots/podslist.png",
-        alt: "KubeSpark pods list screenshot",
-        caption: "Pods List & Live Status",
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/dvr-replay.jpg",
+        alt: "KubeSpark Time-Travel mode showing reconstructed pods and incident timeline",
+        caption: "Incident DVR — time-travel mode with reconstructed pods and timeline",
+      },
+      {
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/finops.jpg",
+        alt: "KubeSpark FinOps Cost Lens drawer showing cluster burn and top cost workloads",
+        caption: "FinOps Cost Lens — cluster burn and top cost workloads",
+      },
+      {
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/pod-detail.jpg",
+        alt: "Pod inspector with summary, YAML, logs, telemetry and flows tabs",
+        caption: "Pod Inspector — Summary, YAML, Logs, Telemetry, and Flows tabs",
+      },
+      {
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/manifest-editor-completions.jpg",
+        alt: "YAML manifest editor with Kubernetes completions",
+        caption: "YAML Manifest Editor — Kubernetes-aware completions",
+      },
+      {
+        src: "https://anuragambuj.github.io/kubespark/assets/screenshots/light-theme.jpg",
+        alt: "KubeSpark dashboard in the Parchment light theme",
+        caption: "Parchment Light Theme — visual theme picker with live previews",
       },
     ],
     links: [
+      { label: "Product Site", url: "https://anuragambuj.github.io/kubespark/", kind: "site" },
       { label: "GitHub Repository", url: "https://github.com/AnuragAmbuj/kubespark", kind: "repo" },
-      { label: "README & Setup", url: "https://github.com/AnuragAmbuj/kubespark/blob/master/README.md", kind: "docs" },
+      { label: "Features Guide", url: "https://anuragambuj.github.io/kubespark/features.html", kind: "docs" },
+      { label: "Architecture", url: "https://anuragambuj.github.io/kubespark/architecture.html", kind: "docs" },
+      { label: "Installation", url: "https://anuragambuj.github.io/kubespark/installation.html", kind: "docs" },
+      { label: "Configuration", url: "https://anuragambuj.github.io/kubespark/configuration.html", kind: "docs" },
     ],
     steps: [
       {
-        title: "GPU-Accelerated UI with GPUI",
+        title: "Incident DVR (Time-Travel Replay)",
         description:
-          "Built on Zed's GPUI framework and gpui-component for crisp native rendering and low memory footprint.",
+          "Scrub backward through an incident timeline to inspect reconstructed pod states, events, and resource health at the moment things broke.",
       },
       {
-        title: "Async Kubernetes Client (kube-rs)",
+        title: "FinOps Cost Lens",
         description:
-          "Connects directly to kubeconfig contexts using kube-rs to stream cluster overview metrics and pod lists.",
+          "Surface cluster burn rates, top cost workloads, and right-sizing hints inline without leaving your cluster window.",
+      },
+      {
+        title: "26 Built-In Kinds, CRD Catalog & Telemetry",
+        description:
+          "Covers Workloads, Network, Storage, and RBAC plus dynamic CRD discovery, metrics-server charts, Prometheus RED metrics, and Loki/OTel events.",
+      },
+      {
+        title: "Inspector, Actions & Kubernetes-Aware YAML",
+        description:
+          "Summary, YAML, Logs, Telemetry, and Flows tabs with Exec, Port Forward, Scale, Rollback, Node Cordon/Drain, and multi-doc YAML completions.",
       },
     ],
   },
