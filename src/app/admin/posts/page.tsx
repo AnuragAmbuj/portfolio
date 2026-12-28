@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { deletePost } from "@/lib/actions";
 import styles from "./AdminPosts.module.css";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPosts() {
     const posts = await prisma.post.findMany({
         orderBy: { createdAt: "desc" },

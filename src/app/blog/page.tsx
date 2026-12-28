@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import BlogCard from "@/components/features/BlogCard";
 import { ArrowRight } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Writing | Anurag Ambuj",
   description: "Field notes on software engineering, distributed systems, Rust, and architecture.",
