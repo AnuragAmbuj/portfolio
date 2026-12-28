@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import styles from "./AdminDashboard.module.css";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminDashboard() {
     const postsCount = await prisma.post.count();
     const projectsCount = await prisma.project.count();
