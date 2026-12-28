@@ -19,7 +19,7 @@ export default function HeroModern() {
             </h1>
 
             <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed max-w-2xl">
-              Anurag Ambuj &mdash; a decade of distributed systems in{" "}
+              A decade of distributed systems in{" "}
               <span className="text-primary">Java, Go, Rust &amp; Zig</span>, currently at Applied
               Materials.
             </p>
