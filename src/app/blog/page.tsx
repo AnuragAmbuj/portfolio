@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/db";
 import BlogCard from "@/components/features/BlogCard";
 import { ArrowRight } from "lucide-react";
@@ -87,12 +88,26 @@ export default async function BlogIndex() {
                   </span>
                 </div>
               </div>
-              <div className="lg:col-span-5 bg-[#15171A] text-[#D4CFC4] p-8 flex flex-col justify-center font-mono text-xs leading-relaxed">
-                <span className="text-[#E8603C] text-[10px] tracking-[0.12em] uppercase mb-3">
-                  Field Notes &middot; Essay
-                </span>
-                <span className="text-[#F2EFE9] text-sm font-medium">{lead.slug}</span>
-              </div>
+              {lead.imageUrl ? (
+                <div className="lg:col-span-5 relative min-h-[240px] lg:min-h-[320px] bg-muted overflow-hidden">
+                  <Image
+                    src={lead.imageUrl}
+                    alt={lead.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover"
+                    unoptimized={lead.imageUrl.includes("pollinations.ai")}
+                  />
+                </div>
+              ) : (
+                <div className="lg:col-span-5 bg-[#15171A] text-[#D4CFC4] p-8 flex flex-col justify-center font-mono text-xs leading-relaxed">
+                  <span className="text-[#E8603C] text-[10px] tracking-[0.12em] uppercase mb-3">
+                    Field Notes &middot; Essay
+                  </span>
+                  <span className="text-[#F2EFE9] text-sm font-medium">{lead.slug}</span>
+                </div>
+              )}
             </Link>
           )}
 

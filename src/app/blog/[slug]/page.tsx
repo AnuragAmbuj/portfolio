@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Calendar, User, Clock } from "lucide-react";
 import { prisma } from "@/lib/db";
@@ -74,6 +75,21 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                     <ShareButtons title={post.title} />
                 </div>
             </header>
+
+            {/* Optional Cover Image */}
+            {post.imageUrl && (
+                <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden mb-10 elev-lg bg-muted">
+                    <Image
+                        src={post.imageUrl}
+                        alt={post.title}
+                        fill
+                        priority
+                        sizes="(max-width: 780px) 100vw, 780px"
+                        className="object-cover"
+                        unoptimized={post.imageUrl.includes("pollinations.ai")}
+                    />
+                </div>
+            )}
 
             {/* Crisp Body Typography */}
             <div className={styles.content}>
