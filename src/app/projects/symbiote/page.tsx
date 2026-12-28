@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 const SYMBIOTE_DATA: ProductLandingData = {
   name: "Symbiote",
   eyebrow: "Product · Agentic Terminal",
+  status: "Active Build",
+  accentHex: "#C44D29",
   headline: "The agentic terminal built for you and your agents.",
   summary:
     "Everything you expect from a fast native terminal — plus an agent control plane. Panes live in a persistent daemon (symd), so the Metal/WGPU desktop window, the sym CLI, and AI agents all share one live workspace over a single validated protocol.",
@@ -20,36 +22,37 @@ const SYMBIOTE_DATA: ProductLandingData = {
   siteLabel: "Visit Symbiote Site",
   repoUrl: "https://github.com/AnuragAmbuj/Symbiote",
   atticSlug: "symbiote",
+  heroAspectClass: "aspect-[1200/750] w-full",
   heroScreenshot: {
-    src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/workspace.png",
+    src: "/projects/symbiote-workspace.png",
     alt: "Symbiote workspace with matte elevated cards, minimal status dots, and agent sidebar",
     title: "Workspace & Agent Sidebar",
     description: "Matte elevated cards, project spaces, flat tabs, and live agent state.",
   },
   featureScreenshots: [
     {
-      src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/workspace-split.png",
+      src: "/projects/symbiote-split.png",
       alt: "Symbiote multi-pane split workspace",
       title: "Multi-Pane Multiplexer",
       description:
         "Split panes horizontally or vertically while symd preserves every running PTY across window closes.",
     },
     {
-      src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/agent-attention.png",
+      src: "/projects/symbiote-attention.png",
       alt: "Symbiote Attention Inbox with approval gates and agent state cards",
       title: "Attention Inbox & Approval Gates",
       description:
         "Review agent requests, inspect command context, and approve or deny actions from one focused inbox.",
     },
     {
-      src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/settings-servers.png",
+      src: "/projects/symbiote-servers.png",
       alt: "Symbiote Settings Servers tab with remote profiles and Setup Agent button",
       title: "Remote Boxes & Daemon Profiles",
       description:
         "Connect to remote hosts with saved profiles and one-click Setup Agent provisioning.",
     },
     {
-      src: "https://anuragambuj.github.io/Symbiote/assets/screenshots/settings-appearance.png",
+      src: "/projects/symbiote-appearance.png",
       alt: "Appearance settings with bundled themes and WCAG contrast checks",
       title: "Themes with WCAG Contrast Checks",
       description:

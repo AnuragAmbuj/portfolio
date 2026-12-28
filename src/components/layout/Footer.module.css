@@ -1,9 +1,10 @@
 .footer {
-    padding: 3rem 0;
-    margin-top: 4rem;
+    padding: 2rem 0 2.5rem;
+    margin-top: 3rem;
     border-top: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
 }
 
 .content {
@@ -13,13 +14,21 @@
     gap: 1rem;
 }
 
+.copyright {
+    margin: 0;
+}
+
 .socials {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
 }
 
 .socials a {
-    transition: color 0.2s ease;
+    transition: color 0.15s ease;
 }
 
 .socials a:hover {

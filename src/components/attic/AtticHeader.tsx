@@ -1,37 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export default function AtticHeader() {
   return (
-    <div className="mb-14">
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-3"
-      >
-        <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
+    <div className="mb-10 space-y-3">
+      <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-primary">
         Engineering Workshop
-      </motion.p>
+      </p>
 
-      <motion.h1
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 }}
-        className="text-4xl md:text-6xl font-bold mb-5 tracking-tight"
-      >
-        The <span className="text-primary">Attic</span>
-      </motion.h1>
+      <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-[-0.025em] text-foreground">
+        The Attic
+      </h1>
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed"
-      >
+      <p className="text-[15px] sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
         A deep-dive archive of systems, compilers, terminal tools, and native apps I&apos;ve
-        built—complete with screenshots, architecture notes, and direct links to documentation.
-      </motion.p>
+        built&mdash;complete with screenshots, architecture notes, and direct links to
+        documentation.
+      </p>
     </div>
   );
 }

@@ -1,28 +1,39 @@
 .title {
-    font-size: 2rem;
-    margin-bottom: 2rem;
+    font-family: var(--font-serif), "Newsreader", Georgia, serif;
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+    margin-bottom: 1.75rem;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
 }
 
 .card {
-    padding: 2rem;
-    border: 1px solid var(--gray-200);
-    border-radius: 8px;
-    background: var(--background);
+    padding: 1.5rem 1.75rem;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--elev-md);
 }
 
 .card h3 {
-    font-size: 1rem;
-    color: var(--gray-500);
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
     margin-bottom: 0.5rem;
 }
 
 .number {
+    font-family: var(--font-serif), "Newsreader", Georgia, serif;
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--foreground);
 }

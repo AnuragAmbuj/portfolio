@@ -1,86 +1,156 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import GithubIcon from "@/components/icons/GithubIcon";
-import LinkedinIcon from "@/components/icons/LinkedinIcon";
+
+const DOSSIER_BUILDS = [
+  { idx: "01", name: "Symbiote", sub: "Agentic Terminal", stack: "Rust / Metal", href: "/projects/symbiote" },
+  { idx: "02", name: "chesster.in", sub: "Realtime Chess", stack: "Rust / WS", href: "/projects/chesster" },
+  { idx: "03", name: "KubeSpark", sub: "K8s Desktop Client", stack: "Rust / GPUI", href: "/projects/kubespark" },
+];
 
 export default function HeroModern() {
   return (
-    <section className="relative pt-14 pb-20 md:pt-28 md:pb-32">
-      <div className="container mx-auto px-4 max-w-5xl">
-        <div className="max-w-3xl space-y-8">
-          <p className="flex items-center gap-3 text-xs sm:text-sm font-medium tracking-[0.2em] text-primary uppercase">
-            <span className="inline-block h-px w-10 bg-primary" aria-hidden="true" />
-            The latest release
-          </p>
+    <section className="pt-14 pb-20 md:pt-20 md:pb-24">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-primary">
+              The latest release &middot; Java &middot; Go &middot; Rust &middot; Zig
+            </p>
 
-          <div className="space-y-5">
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-foreground">
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[66px] leading-[1.06] tracking-[-0.028em] font-normal text-foreground">
               Product engineering that speaks plainly and ships reliably
             </h1>
-            <p className="text-xl sm:text-2xl text-foreground/85 font-medium">
-              Anurag Ambuj — distributed systems and backend engineering in{" "}
-              <span className="text-primary font-semibold">Java, Go, Rust &amp; Zig</span>.
+
+            <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed max-w-2xl">
+              Anurag Ambuj &mdash; distributed systems and backend engineering in{" "}
+              <span className="text-primary">Java, Go, Rust &amp; Zig</span>.
             </p>
-          </div>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
-            A decade of designing and scaling backend platforms across semiconductor manufacturing,
-            EV mobility and fintech — and creator of{" "}
-            <Link
-              href="/#creations"
-              className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
-            >
-              Symbiote
-            </Link>{" "}
-            (an agentic terminal in Rust) and{" "}
-            <Link
-              href="/#creations"
-              className="text-foreground font-medium underline decoration-primary/50 underline-offset-4 hover:text-primary transition-colors"
-            >
-              chesster.in
-            </Link>{" "}
-            (a server-authoritative multiplayer chess platform).
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Link
-              href="/#creations"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium text-sm shadow-[0_2px_10px_rgba(194,65,12,0.22)] hover:bg-primary/90 active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <span>Explore my creations</span>
-              <ArrowRight size={16} />
-            </Link>
-
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-card/90 backdrop-blur-sm text-foreground font-medium text-sm shadow-[0_1px_4px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.05] dark:ring-white/[0.07] hover:text-primary active:scale-[0.98] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <span>Read the writing</span>
-            </Link>
-
-            <div className="flex items-center gap-2 pl-2">
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.65] max-w-xl">
+              A decade of designing and scaling backend platforms across semiconductor manufacturing,
+              EV mobility and fintech &mdash; and creator of{" "}
               <Link
-                href="https://github.com/AnuragAmbuj"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full bg-card/90 text-foreground/70 ring-1 ring-black/[0.05] dark:ring-white/[0.07] hover:text-primary transition-colors"
-                aria-label="GitHub"
+                href="/projects/symbiote"
+                className="text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary transition-colors"
               >
-                <GithubIcon />
-              </Link>
+                Symbiote
+              </Link>{" "}
+              (an agentic terminal in Rust) and{" "}
               <Link
-                href="https://www.linkedin.com/in/anuragambuj/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full bg-card/90 text-foreground/70 ring-1 ring-black/[0.05] dark:ring-white/[0.07] hover:text-primary transition-colors"
-                aria-label="LinkedIn"
+                href="/projects/chesster"
+                className="text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary transition-colors"
               >
-                <LinkedinIcon />
+                chesster.in
+              </Link>{" "}
+              (a server-authoritative multiplayer chess platform).
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                href="/#creations"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground text-[13px] font-medium elev-sm hover:opacity-90 transition-opacity"
+              >
+                <span>Explore my creations</span>
+                <ArrowRight size={15} />
               </Link>
+
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-card text-foreground text-[13px] font-medium elev-sm hover:text-primary transition-colors"
+              >
+                <span>Read the writing</span>
+              </Link>
+
+              <div className="flex items-center gap-2 pl-2 font-mono text-[11px] font-medium tracking-wider text-muted-foreground">
+                <a
+                  href="https://github.com/AnuragAmbuj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  GH
+                </a>
+                <span aria-hidden="true">&middot;</span>
+                <a
+                  href="https://www.linkedin.com/in/anuragambuj/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  IN
+                </a>
+              </div>
             </div>
           </div>
+
+          {/* Right Systems Dossier Card (borderless elevated plate) */}
+          <aside className="lg:col-span-5 lg:pl-4">
+            <div className="rounded-xl bg-card elev-md overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3 bg-muted/60 font-mono text-[10px] font-medium tracking-[0.12em] uppercase">
+                <span className="text-muted-foreground">Index / Systems Dossier</span>
+                <span className="text-muted-foreground">Active</span>
+              </div>
+
+              <div className="grid grid-cols-3 px-5 py-5 gap-3">
+                <div>
+                  <div className="font-serif text-[26px] font-medium leading-none text-foreground">
+                    10+
+                  </div>
+                  <div className="font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground mt-1.5">
+                    Years Exp
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-[26px] font-medium leading-none text-foreground">
+                    500M+
+                  </div>
+                  <div className="font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground mt-1.5">
+                    Req / Day
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-[26px] font-medium leading-none text-foreground">
+                    03
+                  </div>
+                  <div className="font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground mt-1.5">
+                    Products
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-5 pb-4 pt-1">
+                <div className="font-mono text-[9px] tracking-[0.12em] uppercase text-muted-foreground mb-1">
+                  Current Role
+                </div>
+                <div className="text-[15px] font-semibold text-foreground">
+                  Software Engineering Expert
+                </div>
+                <div className="font-mono text-[12px] text-primary mt-0.5">
+                  Applied Materials &middot; Jun 2025 &ndash; Present
+                </div>
+              </div>
+
+              <div className="px-5 pb-5 pt-2 space-y-2">
+                {DOSSIER_BUILDS.map((b) => (
+                  <Link
+                    key={b.name}
+                    href={b.href}
+                    className="group flex items-center justify-between py-2.5 px-3 -mx-3 rounded-lg hover:bg-muted/60 transition-colors"
+                  >
+                    <div>
+                      <div className="font-mono text-[13px] font-medium text-foreground group-hover:text-primary transition-colors">
+                        <span className="text-muted-foreground mr-2">{b.idx}</span>
+                        {b.name}
+                      </div>
+                      <div className="text-[11px] text-muted-foreground pl-6">{b.sub}</div>
+                    </div>
+                    <span className="font-mono text-[10px] text-muted-foreground">{b.stack}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

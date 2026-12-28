@@ -2,65 +2,94 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
 }
 
 .title {
-    font-size: 2rem;
+    font-family: var(--font-serif), "Newsreader", Georgia, serif;
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
 }
 
 .createBtn {
-    background: var(--foreground);
-    color: var(--background);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
     font-weight: 500;
+    box-shadow: var(--elev-sm);
+    transition: opacity 0.15s ease;
+}
+
+.createBtn:hover {
+    opacity: 0.9;
 }
 
 .table {
     width: 100%;
     border-collapse: collapse;
-    background: var(--background);
-    border: 1px solid var(--gray-200);
-    border-radius: 8px;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--elev-md);
 }
 
 .table th,
 .table td {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
     text-align: left;
-    border-bottom: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--border);
 }
 
 .table th {
-    background: var(--gray-100);
-    font-weight: 600;
+    background: var(--muted);
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
 }
 
 .published {
-    color: var(--secondary);
-    background: rgba(var(--secondary-rgb), 0.1);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
+    color: var(--foreground);
+    background: var(--muted);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .draft {
-    color: var(--gray-600);
-    background: var(--gray-200);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    background: var(--muted);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 1rem;
+    font-family: var(--font-mono), "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
 }
 
 .editBtn {
     color: var(--foreground);
-    text-decoration: underline;
+    font-weight: 500;
+}
+
+.editBtn:hover {
+    color: var(--primary);
 }
 
 .deleteBtn {
@@ -68,5 +97,7 @@
     border: none;
     color: var(--destructive);
     cursor: pointer;
-    text-decoration: underline;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
 }

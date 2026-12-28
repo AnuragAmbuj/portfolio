@@ -3,144 +3,178 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { clsx } from "clsx";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+
+export function BrandMark({ size = 28 }: { size?: number }) {
+  const iconSize = Math.round(size * 0.64);
+  return (
+    <span
+      className="inline-flex items-center justify-center rounded-md bg-accent text-primary shrink-0 elev-sm"
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        width={iconSize}
+        height={iconSize}
+      >
+        <path
+          d="M12 2.5L20 7V17L12 21.5L4 17V7L12 2.5Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 2.5V12M12 12L20 7M12 12L4 7M12 12V21.5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      </svg>
+    </span>
+  );
+}
+
+const NAV_LINKS = [
+  { name: "Products", href: "/#creations" },
+  { name: "Work", href: "/projects" },
+  { name: "About", href: "/about" },
+  { name: "Writing", href: "/blog" },
+  { name: "Attic", href: "/attic" },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const navLinks = [
-    { name: "Work", href: "/#projects" },
-    { name: "About", href: "/about" },
-    { name: "Blog", href: "/blog" },
-    { name: "Attic", href: "/attic" },
-    { name: "Contact", href: "/contact" },
-  ];
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   const isLinkActive = (href: string) => {
-    if (href === "/#projects") {
+    if (href === "/#creations") {
+      return (
+        pathname?.startsWith("/projects/symbiote") ||
+        pathname?.startsWith("/projects/chesster") ||
+        pathname?.startsWith("/projects/kubespark")
+      );
+    }
+    if (href === "/projects") {
       return pathname === "/projects";
     }
-    return pathname === href || pathname.startsWith(href + "/");
+    return pathname === href || pathname?.startsWith(href + "/");
   };
 
   return (
-    <header className="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-background/90 backdrop-blur-md rule-b">
       <nav
-        className="pointer-events-auto relative flex items-center justify-between gap-4 sm:gap-6 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-card/90 dark:bg-card/95 backdrop-blur-md border border-border/80 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.4)] w-auto max-w-[94vw] sm:max-w-fit transition-all duration-200"
+        className="max-w-[1280px] mx-auto h-full px-5 md:px-10 flex items-center justify-between gap-6"
         aria-label="Main navigation"
       >
-        {/* Concrete Architectural Systems Mark & Brand */}
+        {/* Canonical Brand Mark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 py-0.5 group text-foreground"
-          aria-label="Anurag Ambuj - Home"
+          className="flex items-center gap-2.5 text-foreground hover:opacity-90 transition-opacity"
+          aria-label="anuragambuj.com - Home"
         >
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-primary/10 border border-primary/25 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-200">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-4 h-4 sm:w-4.5 sm:h-4.5"
-            >
-              <path
-                d="M12 2.5L20 7V17L12 21.5L4 17V7L12 2.5Z"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M12 2.5V12M12 12L20 7M12 12L4 7M12 12V21.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-            </svg>
-          </div>
-          <span className="font-semibold text-xs sm:text-sm tracking-tight text-foreground whitespace-nowrap">
-            Anurag Ambuj
+          <BrandMark size={28} />
+          <span className="font-mono text-[13px] font-medium tracking-tight whitespace-nowrap">
+            anuragambuj.com
           </span>
         </Link>
 
-        {/* Mature Desktop Navigation Links (Restrained, no loud colored pills on hover) */}
-        <div className="hidden md:flex items-center gap-5 pl-2">
-          {navLinks.map((link) => {
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map((link) => {
             const active = isLinkActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  "relative py-1 text-xs sm:text-sm transition-colors duration-150",
+                  "text-[13px] transition-colors",
                   active
-                    ? "text-foreground font-semibold"
+                    ? "text-primary font-semibold"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                <span>{link.name}</span>
-                {active && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary" />
-                )}
+                {link.name}
               </Link>
             );
           })}
-          <div className="pl-1">
-            <ThemeToggle className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors" />
-          </div>
+        </div>
+
+        {/* Desktop Actions */}
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle className="w-[34px] h-[34px] rounded-lg bg-card text-muted-foreground hover:text-foreground flex items-center justify-center elev-sm transition-colors" />
+          <Link
+            href="/contact"
+            className={clsx(
+              "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-opacity hover:opacity-90 elev-sm",
+              pathname === "/contact"
+                ? "bg-primary text-primary-foreground"
+                : "bg-foreground text-background"
+            )}
+          >
+            <span>Contact</span>
+            <ArrowRight size={13} />
+          </Link>
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-1">
-          <ThemeToggle className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors" />
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle className="w-8 h-8 rounded-lg bg-card text-muted-foreground hover:text-foreground flex items-center justify-center elev-sm transition-colors" />
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-card text-foreground font-mono text-[11px] font-medium elev-sm"
           >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
+            {isOpen ? <X size={15} /> : <Menu size={15} />}
+            <span>{isOpen ? "CLOSE" : "MENU"}</span>
           </button>
         </div>
-
-        {/* Mobile Dropdown Panel */}
-        {isOpen && (
-          <>
-            <div
-              className="fixed inset-0 z-40 bg-black/20 dark:bg-black/50 backdrop-blur-[2px] md:hidden pointer-events-auto"
-              onClick={() => setIsOpen(false)}
-            />
-            <div className="absolute top-[calc(100%+0.5rem)] left-0 right-0 z-50 p-2 rounded-2xl bg-card/95 dark:bg-card/95 backdrop-blur-xl border border-border shadow-xl md:hidden">
-              <nav className="flex flex-col space-y-1">
-                {navLinks.map((link) => {
-                  const active = isLinkActive(link.href);
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={clsx(
-                        "flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-colors",
-                        active
-                          ? "text-foreground font-semibold bg-muted/60"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
-                      )}
-                    >
-                      <span>{link.name}</span>
-                      {active && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-          </>
-        )}
       </nav>
+
+      {/* Mobile Dropdown */}
+      {isOpen && (
+        <div className="md:hidden bg-background rule-b px-5 py-4 elev-md">
+          <div className="flex flex-col space-y-1">
+            {NAV_LINKS.map((link) => {
+              const active = isLinkActive(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={clsx(
+                    "px-3 py-2.5 rounded-lg text-sm transition-colors",
+                    active
+                      ? "bg-card text-primary font-semibold elev-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium elev-sm"
+            >
+              <span>Contact</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

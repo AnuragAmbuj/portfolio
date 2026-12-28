@@ -1,76 +1,68 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 
 interface BlogCardProps {
-    readonly post: {
-        readonly id: string;
-        readonly title: string;
-        readonly excerpt: string | null;
-        readonly slug: string;
-        readonly imageUrl: string | null;
-        readonly createdAt: Date;
-    };
-    readonly index: number;
+  readonly post: {
+    readonly id: string;
+    readonly title: string;
+    readonly excerpt: string | null;
+    readonly slug: string;
+    readonly imageUrl: string | null;
+    readonly createdAt: Date;
+  };
+  readonly index: number;
 }
 
-export default function BlogCard({ post, index }: BlogCardProps) {
-    return (
-        <motion.div
-            className="group relative overflow-hidden rounded-lg bg-card border border-border hover:border-primary/60 transition-colors h-full flex flex-col"
-        >
-            <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
-                <div className="relative h-48 w-full overflow-hidden bg-muted">
-                    {post.imageUrl ? (
-                        <Image
-                            src={post.imageUrl}
-                            alt={post.title}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            unoptimized={post.imageUrl.includes("pollinations.ai")}
-                        />
-                    ) : (
-                        <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/20">
-                            <span className="text-4xl font-bold">Blog</span>
-                        </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                </div>
+export default function BlogCard({ post }: BlogCardProps) {
+  let dateLabel = "Recent";
+  try {
+    const d = new Date(post.createdAt);
+    if (!isNaN(d.getTime())) dateLabel = format(d, "MMM d, yyyy");
+  } catch {
+    dateLabel = "Recent";
+  }
 
-                <div className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                        <span className="flex items-center gap-1">
-                            <Calendar size={12} />
-                            {(() => {
-                                try {
-                                    const date = new Date(post.createdAt);
-                                    return isNaN(date.getTime())
-                                        ? "Recent"
-                                        : format(date, "MMM d, yyyy");
-                                } catch {
-                                    return "Recent";
-                                }
-                            })()}
-                        </span>
-                    </div>
+  return (
+    <Link
+      href={`/blog/${post.slug}`}
+      className="group flex flex-col justify-between rounded-xl bg-card elev-md overflow-hidden hover:-translate-y-0.5 transition-transform h-full"
+    >
+      <div>
+        {post.imageUrl && (
+          <div className="relative h-48 w-full overflow-hidden">
+            <Image
+              src={post.imageUrl}
+              alt={post.title}
+              fill
+              className="object-cover"
+              unoptimized={post.imageUrl.includes("pollinations.ai")}
+            />
+          </div>
+        )}
+        <div className="p-6 sm:p-7 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="micro-label">Article</span>
+            <span className="font-mono text-[11px] text-muted-foreground">{dateLabel}</span>
+          </div>
+          <h3 className="font-serif text-2xl font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+            {post.title}
+          </h3>
+          <p className="text-[13.5px] text-muted-foreground leading-relaxed line-clamp-3">
+            {post.excerpt || "Read more about this topic..."}
+          </p>
+        </div>
+      </div>
 
-                    <h3 className="text-xl font-bold mb-2 line-clamp-2 group-hover:text-primary transition-colors">
-                        {post.title}
-                    </h3>
-
-                    <p className="text-muted-foreground text-sm line-clamp-3 mb-4 flex-grow">
-                        {post.excerpt || "Read more about this topic..."}
-                    </p>
-
-                    <div className="flex items-center gap-2 text-sm font-medium text-primary mt-auto">
-                        Read Article <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                    </div>
-                </div>
-            </Link>
-        </motion.div>
-    );
+      <div className="px-6 sm:px-7 pb-6 pt-2 flex items-center justify-between font-mono text-[12px]">
+        <span className="text-muted-foreground">Anurag Ambuj</span>
+        <span className="font-medium text-primary inline-flex items-center gap-1">
+          Read <ArrowRight size={12} />
+        </span>
+      </div>
+    </Link>
+  );
 }

@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 const CHESSTER_DATA: ProductLandingData = {
   name: "chesster.in",
   eyebrow: "Product · Realtime Chess",
+  status: "Live Product",
+  accentHex: "#3D6B52",
   headline: "A quiet place for a good game of chess.",
   summary:
     "Play a friend, find a rated match, or practice against bots without a sign-up wall. Built on a server-authoritative Rust and WebSocket backend with instant guest play, Blitz and Rapid clocks, and a distraction-free board.",
@@ -19,6 +21,8 @@ const CHESSTER_DATA: ProductLandingData = {
   siteUrl: "https://chesster.in",
   siteLabel: "Play on chesster.in",
   atticSlug: "chesster",
+  heroAspectClass: "aspect-[1200/1162] w-full max-w-[744px]",
+  heroCentered: true,
   heroScreenshot: {
     src: "/projects/chesster.png",
     alt: "chesster.in Play chess board and New game lobby",

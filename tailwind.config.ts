@@ -9,12 +9,17 @@ const config: Config = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+                serif: ["var(--font-serif)", "Newsreader", "Georgia", "serif"],
+                mono: ["var(--font-mono)", "IBM Plex Mono", "ui-monospace", "monospace"],
+            },
             colors: {
                 background: "rgba(var(--background-rgb), <alpha-value>)",
                 foreground: "rgba(var(--foreground-rgb), <alpha-value>)",
                 card: {
                     DEFAULT: "rgba(var(--card-rgb), <alpha-value>)",
-                    foreground: "rgba(var(--card-foreground-rgb), <alpha-value>)", // Note: Need to ensure this var exists or fallback
+                    foreground: "rgba(var(--card-foreground-rgb), <alpha-value>)",
                 },
                 popover: {
                     DEFAULT: "rgba(var(--popover-rgb), <alpha-value>)",
@@ -43,8 +48,10 @@ const config: Config = {
                 border: "rgba(var(--border-rgb), <alpha-value>)",
                 input: "rgba(var(--input-rgb), <alpha-value>)",
                 ring: "rgba(var(--ring-rgb), <alpha-value>)",
+                sage: "#3D6B52",
+                slate: "#2E4A66",
                 chart: {
-                    "1": "var(--chart-1)", // Keep as var for now if no RGB
+                    "1": "var(--chart-1)",
                     "2": "var(--chart-2)",
                     "3": "var(--chart-3)",
                     "4": "var(--chart-4)",

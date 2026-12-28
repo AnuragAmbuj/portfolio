@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 const KUBESPARK_DATA: ProductLandingData = {
   name: "KubeSpark",
   eyebrow: "Product · Kubernetes Desktop Client",
+  status: "Active Build",
+  accentHex: "#2E4A66",
   headline: "Operate Kubernetes with clarity, speed, and hindsight.",
   summary:
     "A native, GPU-accelerated Kubernetes desktop client for macOS, Linux, and Windows built in Rust with GPUI and kube-rs. Browse 26 built-in resource kinds and CRDs, scrub backward through incidents with Incident DVR, and inspect cluster burn with FinOps Cost Lens.",
@@ -20,36 +22,37 @@ const KUBESPARK_DATA: ProductLandingData = {
   siteLabel: "Visit KubeSpark Site",
   repoUrl: "https://github.com/AnuragAmbuj/kubespark",
   atticSlug: "kubespark",
+  heroAspectClass: "aspect-[1200/772] w-full",
   heroScreenshot: {
-    src: "https://anuragambuj.github.io/kubespark/assets/screenshots/dashboard.jpg",
+    src: "/projects/kubespark-dashboard.jpg",
     alt: "KubeSpark Cluster Overview showing health gauges, usage trend and the DVR timeline",
     title: "Cluster Overview & DVR Timeline",
     description: "Health donut gauges, live metrics-server charts, and the Incident DVR scrubber.",
   },
   featureScreenshots: [
     {
-      src: "https://anuragambuj.github.io/kubespark/assets/screenshots/dvr-replay.jpg",
+      src: "/projects/kubespark-dvr.jpg",
       alt: "KubeSpark Time-Travel mode showing reconstructed pods and incident timeline",
       title: "Incident DVR (Time-Travel Mode)",
       description:
         "Rewind the cluster timeline to inspect reconstructed pod states and events at the moment an incident began.",
     },
     {
-      src: "https://anuragambuj.github.io/kubespark/assets/screenshots/finops.jpg",
+      src: "/projects/kubespark-finops.jpg",
       alt: "KubeSpark FinOps Cost Lens drawer showing cluster burn and top cost workloads",
       title: "FinOps Cost Lens",
       description:
         "Track cluster burn rates, top-spending workloads, and right-sizing hints without leaving your cluster view.",
     },
     {
-      src: "https://anuragambuj.github.io/kubespark/assets/screenshots/pod-detail.jpg",
+      src: "/projects/kubespark-pod-detail.jpg",
       alt: "Pod inspector with summary, YAML, logs, telemetry and flows tabs",
       title: "5-Tab Resource Inspector",
       description:
         "Inspect Summary, YAML, live-following Logs, Prometheus/OTel Telemetry, and network Flows in one drawer.",
     },
     {
-      src: "https://anuragambuj.github.io/kubespark/assets/screenshots/manifest-editor-completions.jpg",
+      src: "/projects/kubespark-yaml.jpg",
       alt: "YAML manifest editor with Kubernetes completions",
       title: "Kubernetes-Aware YAML Editor",
       description:

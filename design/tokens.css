@@ -1,0 +1,36 @@
+:root {
+  --color-bg-canvas: #F6F4EF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #ECE8DF;
+  --color-bg-terminal: #15171A;
+  --color-ink-primary: #141311;
+  --color-ink-secondary: #57534C;
+  --color-ink-muted: #7D7870;
+  --color-ink-inverse: #F6F4EF;
+  --color-line-hairline: #D8D2C6;
+  --color-line-strong: #141311;
+  --color-accent-signal: #C44D29;
+  --color-accent-signal-soft: #F4E5DF;
+  --color-accent-sage: #3D6B52;
+  --color-accent-slate: #2E4A66;
+  --color-accent-walnut: #7A583B;
+}
+
+/* Portfolio Tokens: Obsidian Dark */
+[data-portfolio-tokens="obsidian-dark"] {
+  --color-bg-canvas: #0E0E0D;
+  --color-bg-surface: #161614;
+  --color-bg-subtle: #1F1E1B;
+  --color-bg-terminal: #0A0B0C;
+  --color-ink-primary: #F2EFE9;
+  --color-ink-secondary: #A39E93;
+  --color-ink-muted: #726D64;
+  --color-ink-inverse: #141311;
+  --color-line-hairline: #2A2824;
+  --color-line-strong: #F2EFE9;
+  --color-accent-signal: #E8603C;
+  --color-accent-signal-soft: #2E1A14;
+  --color-accent-sage: #5D9B79;
+  --color-accent-slate: #6B9AC4;
+  --color-accent-walnut: #C2956B;
+}

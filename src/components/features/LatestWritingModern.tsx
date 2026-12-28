@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { format } from "date-fns";
 
@@ -30,77 +30,89 @@ export default async function LatestWritingModern() {
   }
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="container mx-auto px-4 max-w-5xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <p className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-2">
-              <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
-              Writing
+    <section className="py-16 md:py-24">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2.5">
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-primary">
+              05 / Writing
             </p>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+            <h2 className="font-serif text-3xl sm:text-[44px] leading-[1.08] tracking-[-0.02em] font-normal text-foreground">
               Notes from the engine room
             </h2>
-            <p className="text-muted-foreground mt-2 text-sm sm:text-base max-w-xl">
+            <p className="text-[15px] text-muted-foreground max-w-xl leading-relaxed">
               Essays and notes on software engineering and systems architecture.
             </p>
           </div>
 
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline self-start md:self-end"
+            className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium text-foreground hover:text-primary transition-colors self-start md:self-end"
           >
             <span>All Articles</span>
-            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight size={13} />
           </Link>
         </div>
 
-        {posts.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        {posts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {posts.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group p-5 rounded-lg bg-card border border-border hover:border-primary/50 transition-colors flex flex-col justify-between focus-within:border-primary/50"
+                className="group flex flex-col justify-between rounded-xl bg-card elev-md p-6 hover:-translate-y-0.5 transition-transform"
               >
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2 font-mono">
-                    <Calendar size={12} className="text-primary" />
-                    <span>{format(new Date(post.createdAt), "MMM d, yyyy")}</span>
-                  </div>
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">
+                <div className="space-y-2.5">
+                  <span className="font-mono text-[11px] text-muted-foreground block">
+                    {format(new Date(post.createdAt), "MMM d, yyyy")}
+                  </span>
+                  <h3 className="font-serif text-xl font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2">
                     {post.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                  <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-3">
                     {post.excerpt || "Read article"}
                   </p>
                 </div>
-
-                <div className="pt-1 mt-4 flex items-center gap-1 text-xs font-medium text-primary">
-                  <span>Read</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
-                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-primary pt-5">
+                  Read <ArrowRight size={12} />
+                </span>
               </Link>
             ))}
           </div>
+        ) : (
+          <div className="rounded-xl bg-card elev-md px-6 py-6 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="font-serif text-xl font-medium text-foreground">
+                Nothing published yet
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                The first essays are being written. Check back soon or head back to the work.
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-background text-foreground text-[13px] font-medium elev-sm hover:text-primary transition-colors shrink-0 self-start sm:self-auto"
+            >
+              <span>See selected work</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
         )}
 
-        <div className="p-6 sm:p-8 rounded-lg bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-bold text-foreground mb-1">
-              Get in touch
-            </h3>
-            <p className="text-sm text-muted-foreground">
+        {/* Elevated Contact CTA Band */}
+        <div className="rounded-[14px] bg-[#141311] dark:bg-[#181715] text-[#F6F4EF] px-7 py-8 sm:px-10 sm:py-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6 elev-lg">
+          <div className="space-y-1.5">
+            <h3 className="font-serif text-3xl font-normal tracking-[-0.015em]">Get in touch</h3>
+            <p className="text-[15px] text-[#B8B2A6]">
               Questions about a system, or want to talk architecture? The inbox is open.
             </p>
           </div>
-
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 active:scale-[0.98] transition-all self-start sm:self-auto shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground text-[13px] font-medium elev-sm hover:opacity-90 transition-opacity shrink-0 self-start sm:self-auto"
           >
-            <Mail size={15} />
             <span>Send message</span>
+            <ArrowRight size={14} />
           </Link>
         </div>
       </div>
