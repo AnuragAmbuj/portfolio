@@ -14,36 +14,40 @@ export default function HeroModern() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-primary">
-              The latest release &middot; Java &middot; Go &middot; Rust &middot; Zig
-            </p>
-
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[66px] leading-[1.06] tracking-[-0.028em] font-normal text-foreground">
-              Product engineering that speaks plainly and ships reliably
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[64px] leading-[1.07] tracking-[-0.028em] font-normal text-foreground">
+              I build backend systems that hold up, and tools I want to use.
             </h1>
 
             <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed max-w-2xl">
-              Anurag Ambuj &mdash; distributed systems and backend engineering in{" "}
-              <span className="text-primary">Java, Go, Rust &amp; Zig</span>.
+              Anurag Ambuj &mdash; a decade of distributed systems in{" "}
+              <span className="text-primary">Java, Go, Rust &amp; Zig</span>, currently at Applied
+              Materials.
             </p>
 
             <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.65] max-w-xl">
-              A decade of designing and scaling backend platforms across semiconductor manufacturing,
-              EV mobility and fintech &mdash; and creator of{" "}
+              I&apos;ve scaled platforms across semiconductor manufacturing, EV mobility, and
+              fintech. Outside of work I build{" "}
               <Link
                 href="/projects/symbiote"
                 className="text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary transition-colors"
               >
                 Symbiote
               </Link>{" "}
-              (an agentic terminal in Rust) and{" "}
+              (an agentic terminal),{" "}
+              <Link
+                href="/projects/kubespark"
+                className="text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary transition-colors"
+              >
+                KubeSpark
+              </Link>{" "}
+              (a native Kubernetes client), and{" "}
               <Link
                 href="/projects/chesster"
                 className="text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary transition-colors"
               >
                 chesster.in
-              </Link>{" "}
-              (a server-authoritative multiplayer chess platform).
+              </Link>
+              .
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
